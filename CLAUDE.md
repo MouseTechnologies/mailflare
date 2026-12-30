@@ -262,9 +262,9 @@ Mailbox content authorization goes through `src/lib/mailboxes/access.ts` (`getMa
 
 Admin → Activity (`src/lib/activity/`) always lists sign-ins and sign-outs; every other type has a switch, off by default, stored as `$core` plugin records (no migration; a failed read is all off). Core types are in `types-utils.ts`; plugins add theirs with `registers.activities` and record with `recordActivity`, which writes only registered, switched-on types and never throws. Types whose rows were already written before (`auth.*`, `plugin.*`, `email.send`, …) are still written whatever the switch says, since `auth.second_factor_failed` also drives a rate limiter; their switch only hides them. `/api/activity` returns allowlisted metadata only (`display-utils.ts`): never put subjects, contents, titles, contact details, secrets or link addresses in activity metadata.
 
-### Licensing gates branding
+### Features are unlocked
 
-Pro/Team keys are validated against Paymug (`src/lib/licenses/`); only a one-way key hash is stored. Without an active license the app falls back to the default name, icon, and favicon, and custom branding is unavailable. `getLicenseEntitlements` is the gate.
+This installation does not gate features by plan. `getLicenseEntitlements` always reports branding, account management, shared mailboxes, forwarding, and unlimited seats. License checkout pages redirect to Admin. Auth, roles, and abuse rate limits are unchanged.
 
 ### Self-update
 
