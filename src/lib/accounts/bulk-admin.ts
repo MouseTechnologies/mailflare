@@ -35,7 +35,7 @@ const rowSchema = z.object({
 	sendSetupEmail: z.boolean().optional(),
 });
 
-/** The one rule for who may use the bulk account tools: user management plus a licence that allows accounts. */
+/** The one rule for who may use the bulk account tools: user-management rights. */
 export async function mayManageAccountsInBulk(env: CloudflareEnv, user: SessionUser) {
 	return canManageUsers(user) && (await getLicenseEntitlements(env)).canManageAccounts;
 }
